@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Tool caches and build output
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+
+# Generated figures
+results/
+growth.png
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
