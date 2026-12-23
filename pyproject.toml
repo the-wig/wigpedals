@@ -12,8 +12,7 @@ license = "MIT"
 dependencies = [
   "numpy>=1.24",
   "matplotlib>=3.7",
-  "shapely>=2.0",
-  "black>=26.10.1",
+  "shapely>=2.0"
 ]
 
 [project.optional-dependencies]
