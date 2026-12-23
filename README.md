@@ -31,12 +31,11 @@ area of the occupied region: candidates can overlap.
 ## Collision rule
 
 Candidates are processed breadth-first. A candidate $C$ is rejected if its
-intersection with any already accepted hexagon $P$ exceeds a relative
-tolerance:
+intersection with any already accepted hexagon $P$ has area greater than a
+relative tolerance. Write $|X|$ for the area of polygon $X$:
 
 $$
-\operatorname{area}(C\cap P)>
-10^{-10}\min\bigl(\operatorname{area}(C),\operatorname{area}(P)\bigr).
+|C\cap P| > 10^{-10}\min(|C|,|P|).
 $$
 
 Only accepted hexagons produce children. The tolerance treats tiny computed
