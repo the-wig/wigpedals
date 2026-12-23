@@ -3,34 +3,42 @@
 How fast can hexagons grow when overlapping placements are rejected?
 
 Each child is attached to the midpoint of a parent edge, points outward, and
-has side length \(s/\sqrt{3}\). Since a regular hexagon has area
-\[
+has side length $s/\sqrt{3}$. Since a regular hexagon has area
+
+$$
 A(s)=\frac{3\sqrt{3}}{2}s^2,
-\]
+$$
+
 each child has one third of its parent's area. The root proposes six
 children; later hexagons propose four.
 
-Without collisions, generation \(g\geq1\) would contain
-\[
+Without collisions, generation $g\geq1$ would contain
+
+$$
 N_g=6\cdot4^{g-1}
-\]
+$$
+
 hexagons. Their total area would be
-\[
+
+$$
 N_g\frac{A_0}{3^g}
 =2A_0\left(\frac43\right)^{g-1}.
-\]
-So the sum of candidate areas grows by \(4/3\) per generation. It is not the
+$$
+
+So the sum of candidate areas grows by $4/3$ per generation. It is not the
 area of the occupied region: candidates can overlap.
 
 ## Collision rule
 
-Candidates are processed breadth-first. A candidate \(C\) is rejected if its
-intersection with any already accepted hexagon \(P\) exceeds a relative
+Candidates are processed breadth-first. A candidate $C$ is rejected if its
+intersection with any already accepted hexagon $P$ exceeds a relative
 tolerance:
-\[
+
+$$
 \operatorname{area}(C\cap P)>
 10^{-10}\min\bigl(\operatorname{area}(C),\operatorname{area}(P)\bigr).
-\]
+$$
+
 Only accepted hexagons produce children. The tolerance treats tiny computed
 slivers as contact; this is a floating-point packing rule, not exact geometry.
 
@@ -46,8 +54,8 @@ With root side length 1 and forward candidate order:
 | 3 | 96 | 72 | 42 | 4.0415 |
 | 4 | 384 | 168 | 90 | 2.8868 |
 
-At generation 4, unfiltered candidates would contribute \(4.7407A_0\);
-the accepted hexagons contribute \(2.8868\) area units. The difference is
+At generation 4, unfiltered candidates would contribute $4.7407A_0$;
+the accepted hexagons contribute $2.8868$ area units. The difference is
 the effect of collisions on this greedy construction, not a closed-form
 growth law. The run accepts 157 hexagons in total.
 
@@ -55,7 +63,7 @@ growth law. The run accepts 157 hexagons in total.
 
 Because acceptance is greedy, candidate order could change the pattern. In a
 depth-4 check, forward, reverse, and seeded-shuffle orders produced footprints
-whose largest relative symmetric difference was \(8.7\times10^{-16}\). That
+whose largest relative symmetric difference was $8.7\times10^{-16}$. That
 is a result for this depth and seed, not an order-independence proof.
 
 The model is planar and uses Shapely's floating-point polygon intersections.
