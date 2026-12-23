@@ -12,9 +12,15 @@ venv/
 build/
 dist/
 
-# Generated figures
-results/
-growth.png
+# Generated results (keep representative outputs in version control)
+results/*
+!results/growth.png
+!results/order-study/
+results/order-study/*
+!results/order-study/generation_counts.csv
+!results/order-study/order_comparison.png
+!results/runtime_scaling.csv
+/growth.png
 
 # Editor and OS files
 .DS_Store

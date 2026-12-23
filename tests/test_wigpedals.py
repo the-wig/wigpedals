@@ -21,7 +21,9 @@ ROOTS = [(1.0, 0.0), (0.4, 0.0), (2.3, 0.71), (1.0, 2.2)]
 
 def _significant(first, second):
     """Independent statement of the collision policy, used to check the generator."""
-    return first.intersection(second).area > OVERLAP_TOLERANCE * min(first.area, second.area)
+    return first.intersection(second).area > OVERLAP_TOLERANCE * min(
+        first.area, second.area
+    )
 
 
 def _assert_placement(parent, child):
@@ -32,7 +34,9 @@ def _assert_placement(parent, child):
 
     assert math.isclose(child.side, parent.side / math.sqrt(3))
     assert np.allclose(child.vertices[0], midpoint, rtol=0, atol=1e-12)
-    assert np.allclose(np.array(child.center) - midpoint, child.side * normal, rtol=0, atol=1e-12)
+    assert np.allclose(
+        np.array(child.center) - midpoint, child.side * normal, rtol=0, atol=1e-12
+    )
     # Compare directions so that angles differing by 2*pi agree.
     assert math.isclose(math.cos(child.angle - phi - math.pi), 1.0)
 
@@ -58,7 +62,9 @@ def _all_pairs_reference(depth, side, angle):
 
 def test_hexagon_area_formula():
     assert math.isclose(hexagon_area(2.0), 6 * math.sqrt(3))
-    assert math.isclose(Polygon(Hexagon(0, 0, (0.0, 0.0), 2.0, 0.3).vertices).area, hexagon_area(2))
+    assert math.isclose(
+        Polygon(Hexagon(0, 0, (0.0, 0.0), 2.0, 0.3).vertices).area, hexagon_area(2)
+    )
 
 
 def _collides(first, second):
@@ -133,7 +139,9 @@ def test_construction_invariants(order, side, angle):
     for child in nodes[1:]:
         parent = by_id[child.parent_id]
         assert child.generation == parent.generation + 1
-        assert child.attachment_edge in (range(6) if parent.generation == 0 else (1, 2, 3, 4))
+        assert child.attachment_edge in (
+            range(6) if parent.generation == 0 else (1, 2, 3, 4)
+        )
         _assert_placement(parent, child)
 
     polygons = [Polygon(node.vertices) for node in nodes]
@@ -146,7 +154,9 @@ def test_generation_bookkeeping(order):
     nodes, counts, _ = generate(depth=4, candidate_order=order, seed=31)
     for count in counts:
         assert count.proposed == count.accepted + count.rejected
-        assert count.accepted == sum(node.generation == count.generation for node in nodes)
+        assert count.accepted == sum(
+            node.generation == count.generation for node in nodes
+        )
         assert count.rejected == len(count.rejected_centers)
 
 
@@ -163,7 +173,10 @@ def test_spatial_grid_matches_all_pairs_reference(side, angle):
 def test_hexagons_fit_the_derived_bounding_disk():
     nodes, _, _ = generate(depth=5)
     radius = 1 + 5 / (2 * (math.sqrt(3) - 1))
-    assert max(np.linalg.norm(v) for node in nodes for v in node.vertices) <= radius + 1e-12
+    assert (
+        max(np.linalg.norm(v) for node in nodes for v in node.vertices)
+        <= radius + 1e-12
+    )
 
 
 def test_safety_limit_and_invalid_depth():

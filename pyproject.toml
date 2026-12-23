@@ -13,6 +13,7 @@ dependencies = [
   "numpy>=1.24",
   "matplotlib>=3.7",
   "shapely>=2.0",
+  "black>=26.10.1",
 ]
 
 [project.optional-dependencies]
@@ -22,7 +23,7 @@ dev = ["pytest>=7.0", "ruff>=0.4"]
 wigpedals = "wigpedals:main"
 
 [tool.setuptools]
-py-modules = ["wigpedals", "order_study"]
+py-modules = ["wigpedals", "order_study", "runtime_study"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

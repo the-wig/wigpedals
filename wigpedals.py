@@ -65,7 +65,9 @@ class Hexagon:
         # The angle marks vertex 0; the other vertices are spaced by 60 degrees.
         phases = self.angle + np.arange(6) * math.pi / 3.0
         x, y = self.center
-        return np.column_stack((x + self.side * np.cos(phases), y + self.side * np.sin(phases)))
+        return np.column_stack(
+            (x + self.side * np.cos(phases), y + self.side * np.sin(phases))
+        )
 
     @property
     def area(self) -> float:
@@ -93,10 +95,14 @@ class PolygonGrid:
         self.bounds: list[tuple[float, float, float, float]] = []
         self.cells: dict[tuple[int, int], list[int]] = {}
 
-    def _keys(self, bounds: tuple[float, float, float, float]) -> Iterator[tuple[int, int]]:
+    def _keys(
+        self, bounds: tuple[float, float, float, float]
+    ) -> Iterator[tuple[int, int]]:
         min_x, min_y, max_x, max_y = bounds
         # Include boundary cells so even touching boxes share a cell.
-        for x in range(math.floor(min_x / self.cell_size), math.floor(max_x / self.cell_size) + 1):
+        for x in range(
+            math.floor(min_x / self.cell_size), math.floor(max_x / self.cell_size) + 1
+        ):
             for y in range(
                 math.floor(min_y / self.cell_size),
                 math.floor(max_y / self.cell_size) + 1,
@@ -196,11 +202,19 @@ def generate(
     """
     if isinstance(depth, bool) or int(depth) != depth or depth < 0:
         raise ValueError("depth must be a nonnegative integer")
-    if isinstance(max_hexagons, bool) or int(max_hexagons) != max_hexagons or max_hexagons < 1:
+    if (
+        isinstance(max_hexagons, bool)
+        or int(max_hexagons) != max_hexagons
+        or max_hexagons < 1
+    ):
         raise ValueError("max_hexagons must be a positive integer")
     depth = int(depth)
     max_hexagons = int(max_hexagons)
-    if isinstance(initial_side, bool) or not math.isfinite(initial_side) or initial_side <= 0:
+    if (
+        isinstance(initial_side, bool)
+        or not math.isfinite(initial_side)
+        or initial_side <= 0
+    ):
         raise ValueError("initial_side must be finite and positive")
     if isinstance(initial_angle, bool) or not math.isfinite(initial_angle):
         raise ValueError("initial_angle must be finite")
@@ -292,7 +306,9 @@ def plot_growth(hexagons: list[Hexagon], output: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--depth", type=int, default=4, help="last generation to attempt")
+    parser.add_argument(
+        "--depth", type=int, default=4, help="last generation to attempt"
+    )
     parser.add_argument(
         "--out",
         type=Path,
