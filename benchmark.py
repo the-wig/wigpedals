@@ -1,6 +1,6 @@
 """Compare the spatial-grid generator with an all-pairs reference.
 
-Run the default depth range with ``uv run python bench_grid.py``.
+Run the default depth range with ``uv run python benchmark.py``.
 Choose a range with ``--min-depth`` and ``--max-depth``, or specific depths
 with ``--depths 2 4 6``.
 """

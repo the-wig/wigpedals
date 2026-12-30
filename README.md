@@ -94,6 +94,46 @@ This is a finite computational geometry exercise developed as a MATH 102 reflect
 
 The implementation uses floating-point coordinates and Shapely for polygon intersections. It does not establish a fractal dimension, a limiting growth rate, or general order-independence.
 
+## Benchmarks
+
+The runtime study and grid comparison are reproducible with the following commands:
+
+```bash
+uv run python runtime_study.py --max-depth 7 --repeats 5
+uv run python benchmark.py --depths 1 2 3 4 5 6 7 8 9 --repeats 5
+```
+
+On the current machine, five runs per depth produced:
+
+| Depth | Accepted hexagons | Median generation time |
+|---:|---:|---:|
+| 0 | 1 | 0.000125 s |
+| 1 | 7 | 0.001344 s |
+| 2 | 25 | 0.006778 s |
+| 3 | 67 | 0.021459 s |
+| 4 | 157 | 0.055758 s |
+| 5 | 343 | 0.128544 s |
+| 6 | 709 | 0.277047 s |
+| 7 | 1,399 | 0.584449 s |
+
+The spatial grid also produced the same geometry as the all-pairs reference
+at every tested depth:
+
+| Depth | Accepted hexagons | Grid median | All-pairs median | Speedup |
+|---:|---:|---:|---:|---:|
+| 1 | 7 | 0.001 s | 0.001 s | 0.8x |
+| 2 | 25 | 0.004 s | 0.003 s | 0.9x |
+| 3 | 67 | 0.011 s | 0.013 s | 1.2x |
+| 4 | 157 | 0.030 s | 0.042 s | 1.4x |
+| 5 | 343 | 0.071 s | 0.160 s | 2.3x |
+| 6 | 709 | 0.191 s | 1.034 s | 5.4x |
+| 7 | 1,399 | 0.561 s | 2.162 s | 3.9x |
+| 8 | 2,677 | 0.952 s | 7.045 s | 7.4x |
+| 9 | 4,999 | 1.417 s | 36.474 s | 25.7x |
+
+These timings are machine-dependent measurements, not a formal complexity
+bound.
+
 ## Run
 
 Requires Python 3.10 or newer and [uv](https://docs.astral.sh/uv/).
